@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F6F2E9" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#F6F2E9" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>Atlas Interactivo — Juego de Geografía</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand" id="btn-home-logo" role="button" tabindex="0" title="Volver al inicio">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="24" height="24" fill="none">
+            <circle cx="16" cy="16" r="13" stroke="currentColor" stroke-width="2" />
+            <ellipse cx="16" cy="16" rx="6" ry="13" stroke="currentColor" stroke-width="1.6" />
+            <line x1="3" y1="16" x2="29" y2="16" stroke="currentColor" stroke-width="1.6" />
+            <circle cx="16" cy="16" r="2.2" fill="#C95B2B" />
+          </svg>
+        </div>
+        <div>
+          <span class="brand-title">Atlas Interactivo</span>
+          <span class="brand-sub">Geografía · Argentina y Planisferio</span>
+        </div>
+      </div>
+
+      <nav class="topbar-actions">
+        <button class="btn-ghost" id="btn-nav-home">Inicio</button>
+        <button class="btn-ghost" id="btn-nav-atlas">Atlas de Estudio</button>
+        <button class="btn-ghost" id="btn-nav-progress">Mi Progreso</button>
+        <button class="btn-icon" id="btn-sound-toggle" title="Activar o silenciar sonidos" aria-label="Sonido">🔊</button>
+      </nav>
+    </header>
+
+    <!-- VIEW 1: HOME / LOBBY -->
+    <main id="view-home" class="view active">
+      <section class="hero-band">
+        <div class="hero-copy">
+          <div class="eyebrow">Entrenador interactivo para examen</div>
+          <h1>Dominá los mapas, capitales y líneas imaginarias.</h1>
+          <p>
+            Practicá sobre el mapa real de <strong>Argentina</strong> y el <strong>Planisferio</strong>.
+            Si te equivocás en algo, el juego te muestra la ubicación correcta, te explica cómo recordarlo
+            y lo guarda para que lo repases la próxima vez.
+          </p>
+        </div>
+        <div class="hero-stats-card" id="home-stats-summary">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+
+      <!-- Difficulty Selector -->
+      <section class="panel difficulty-bar">
+        <div class="panel-header-inline">
+          <div>
+            <h2>1. Elegí la dificultad</h2>
+            <p class="muted">Podés empezar en Fácil para aprender y subir a Examen cuando estés listo.</p>
+          </div>
+          <div class="difficulty-pills" role="radiogroup" aria-label="Nivel de dificultad">
+            <button class="diff-pill active" data-diff="facil">
+              <span class="diff-dot facil"></span>
+              <span class="diff-label">
+                <strong>Fácil</strong>
+                <small>Sin tiempo · Con pistas y siglas</small>
+              </span>
+            </button>
+            <button class="diff-pill" data-diff="medio">
+              <span class="diff-dot medio"></span>
+              <span class="diff-label">
+                <strong>Medio</strong>
+                <small>20s por pregunta · Mapa mudo</small>
+              </span>
+            </button>
+            <button class="diff-pill" data-diff="dificil">
+              <span class="diff-dot dificil"></span>
+              <span class="diff-label">
+                <strong>Difícil (Examen)</strong>
+                <small>12s · Sin pistas · Escribir capitales</small>
+              </span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Game Modes Grid -->
+      <section class="modes-section">
+        <div class="section-heading">
+          <h2>2. Elegí un modo de juego</h2>
+          <button class="btn-secondary small" id="btn-open-atlas-from-home">📖 Repasar en el Atlas antes de jugar</button>
+        </div>
+
+        <div class="modes-grid">
+          <article class="mode-card" data-mode="arg-map">
+            <div class="mode-tag">Mapa de Argentina</div>
+            <h3>📍 Ubicar Provincias</h3>
+            <p>Te nombramos una provincia argentina (o CABA) y tenés que señalarla en el mapa político.</p>
+            <div class="mode-meta">
+              <span id="best-arg-map">Sin partidas aún</span>
+              <span class="mode-go">Jugar →</span>
+            </div>
+          </article>
+
+          <article class="mode-card" data-mode="arg-capitals">
+            <div class="mode-tag">Mapa + Memoria</div>
+            <h3>🏛️ Capitales de Argentina</h3>
+            <p>Vemos una provincia resaltada en el mapa y respondés su capital (opciones o escritura en Difícil).</p>
+            <div class="mode-meta">
+              <span id="best-arg-capitals">Sin partidas aún</span>
+              <span class="mode-go">Jugar →</span>
+            </div>
+          </article>
+
+          <article class="mode-card" data-mode="world-geo">
+            <div class="mode-tag">Planisferio</div>
+            <h3>🌍 Continentes y Océanos</h3>
+            <p>Señalá los 6 continentes y los 5 océanos directamente sobre el planisferio interactivo.</p>
+            <div class="mode-meta">
+              <span id="best-world-geo">Sin partidas aún</span>
+              <span class="mode-go">Jugar →</span>
+            </div>
+          </article>
+
+          <article class="mode-card" data-mode="world-lines">
+            <div class="mode-tag">Planisferio</div>
+            <h3>🧭 Líneas Imaginarias</h3>
+            <p>Identificá Ecuador, Greenwich, Trópicos, Círculos Polares y Antimeridiano en el mapa y sus grados.</p>
+            <div class="mode-meta">
+              <span id="best-world-lines">Sin partidas aún</span>
+              <span class="mode-go">Jugar →</span>
+            </div>
+          </article>
+
+          <article class="mode-card" data-mode="trivia">
+            <div class="mode-tag">Preguntas rápidas</div>
+            <h3>⚡ Trivia Relámpago</h3>
+            <p>Hemisferios, latitud y longitud, capitales trampa, océanos y Ciencia Geográfica.</p>
+            <div class="mode-meta">
+              <span id="best-trivia">Sin partidas aún</span>
+              <span class="mode-go">Jugar →</span>
+            </div>
+          </article>
+
+          <article class="mode-card featured" data-mode="exam">
+            <div class="mode-tag accent">Recomendado</div>
+            <h3>🎯 Simulacro de Examen</h3>
+            <p>Mezcla todos los temas (Argentina, capitales, planisferio, líneas imaginarias y trivia) con nota del 1 al 10.</p>
+            <div class="mode-meta">
+              <span id="best-exam">Sin partidas aún</span>
+              <span class="mode-go">Rendir →</span>
+            </div>
+          </article>
+
+          <article class="mode-card review-card" data-mode="review" id="card-mode-review">
+            <div class="mode-tag warn">Práctica inteligente</div>
+            <h3>🔁 Repasar mis Errores</h3>
+            <p id="review-card-desc">Practicarás únicamente los temas que erraste en partidas anteriores hasta dominarlos.</p>
+            <div class="mode-meta">
+              <span id="review-count-badge">0 pendientes</span>
+              <span class="mode-go">Repasar →</span>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- VIEW 2: GAMEPLAY ARENA -->
+    <main id="view-game" class="view">
+      <div class="game-hud">
+        <div class="hud-left">
+          <button class="btn-ghost small" id="btn-quit-game">← Salir</button>
+          <span class="hud-badge" id="hud-mode-label">Modo</span>
+          <span class="hud-badge diff" id="hud-diff-label">Fácil</span>
+        </div>
+        <div class="hud-center">
+          <div class="progress-wrap">
+            <span id="hud-question-num">1 / 10</span>
+            <div class="progress-track"><div class="progress-fill" id="hud-progress-fill"></div></div>
+          </div>
+        </div>
+        <div class="hud-right">
+          <div class="hud-stat" title="Puntos"><span class="lbl">PTS</span><strong id="hud-score">0</strong></div>
+          <div class="hud-stat" title="Racha actual"><span class="lbl">RACHA</span><strong id="hud-streak">0</strong></div>
+          <div class="hud-stat timer-box" id="hud-timer-box" title="Tiempo restante"><span class="lbl">TIEMPO</span><strong id="hud-timer">--</strong></div>
+        </div>
+      </div>
+
+      <div class="game-layout" id="game-layout">
+        <!-- Map / Visual Stage -->
+        <section class="game-stage" id="game-stage">
+          <div class="stage-prompt" id="stage-prompt">
+            <span class="prompt-kicker" id="prompt-kicker">UBICÁ EN EL MAPA</span>
+            <h2 id="prompt-text">¿Dónde está... ?</h2>
+            <p class="prompt-sub" id="prompt-sub"></p>
+          </div>
+
+          <div class="map-viewport" id="game-map-viewport">
+            <!-- SVG Map injected here -->
+          </div>
+
+          <div class="stage-controls" id="stage-controls">
+            <button class="btn-ghost small" id="btn-hint">💡 Ver pista</button>
+            <span class="hint-text" id="hint-text"></span>
+          </div>
+        </section>
+
+        <!-- Right Side: Answer Controls & Rich Feedback -->
+        <aside class="game-sidebar" id="game-sidebar">
+          <div class="answer-panel" id="answer-panel">
+            <!-- Dynamic: either map instructions, multiple choice buttons, or text input -->
+          </div>
+
+          <div class="feedback-card hidden" id="feedback-card" aria-live="polite">
+            <div class="feedback-status" id="feedback-status"></div>
+            <div class="feedback-comparison" id="feedback-comparison"></div>
+            <div class="feedback-tip">
+              <div class="tip-title">💡 Cómo recordarlo para la próxima</div>
+              <p id="feedback-explanation"></p>
+            </div>
+            <button class="btn-primary full" id="btn-next-question">Siguiente pregunta →</button>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- VIEW 3: SUMMARY & IMPROVEMENT -->
+    <main id="view-summary" class="view">
+      <div class="summary-card">
+        <div class="summary-top">
+          <div>
+            <span class="eyebrow" id="summary-mode-badge">Partida finalizada</span>
+            <h1 id="summary-headline">¡Buen trabajo!</h1>
+            <p id="summary-subline" class="muted"></p>
+          </div>
+          <div class="grade-circle" id="summary-grade-circle">
+            <span class="grade-num" id="summary-grade">9</span>
+            <span class="grade-lbl">Nota / 10</span>
+          </div>
+        </div>
+
+        <div class="summary-kpis">
+          <div class="kpi"><span class="kpi-lbl">Puntaje</span><strong id="sum-score">0</strong><small id="sum-score-delta"></small></div>
+          <div class="kpi"><span class="kpi-lbl">Precisión</span><strong id="sum-accuracy">0%</strong><small id="sum-correct-ratio"></small></div>
+          <div class="kpi"><span class="kpi-lbl">Mejor racha</span><strong id="sum-streak">0</strong><small>seguidas</small></div>
+          <div class="kpi"><span class="kpi-lbl">Récord del modo</span><strong id="sum-record">0</strong><small id="sum-record-note"></small></div>
+        </div>
+
+        <div class="summary-mistakes hidden" id="summary-mistakes">
+          <h3>📌 Lo que conviene repasar de esta partida</h3>
+          <p class="muted">Estos temas quedaron guardados automáticamente en <strong>Repasar mis Errores</strong>:</p>
+          <div class="mistakes-list" id="mistakes-list"></div>
+        </div>
+
+        <div class="summary-actions">
+          <button class="btn-primary" id="btn-play-again">Jugar de nuevo</button>
+          <button class="btn-secondary hidden" id="btn-review-now">🔁 Repasar estos errores ahora</button>
+          <button class="btn-ghost" id="btn-summary-home">Volver al inicio</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- VIEW 4: ATLAS STUDY MODE -->
+    <main id="view-atlas" class="view">
+      <div class="atlas-header">
+        <div>
+          <span class="eyebrow">Modo Estudio Libre</span>
+          <h1>Atlas Interactivo</h1>
+          <p class="muted">Tocá cualquier provincia, continente, océano o línea imaginaria para leer su capital, datos clave y truco de memoria.</p>
+        </div>
+        <div class="atlas-tabs" role="tablist">
+          <button class="atlas-tab active" data-atlas="argentina">🇦🇷 Argentina (Provincias y Capitales)</button>
+          <button class="atlas-tab" data-atlas="continents">🌍 Continentes</button>
+          <button class="atlas-tab" data-atlas="oceans">🌊 Océanos</button>
+          <button class="atlas-tab" data-atlas="lines">🧭 Líneas Imaginarias</button>
+        </div>
+      </div>
+
+      <div class="atlas-layout">
+        <div class="map-viewport atlas-map" id="atlas-map-viewport"></div>
+        <aside class="atlas-inspector" id="atlas-inspector">
+          <div class="inspector-placeholder">
+            <h3>Tocá un elemento en el mapa</h3>
+            <p>Seleccioná cualquier provincia, continente, océano o línea imaginaria para ver su ficha completa de estudio.</p>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- VIEW 5: PROGRESS & HISTORY -->
+    <main id="view-progress" class="view">
+      <div class="progress-header">
+        <div>
+          <span class="eyebrow">Tu evolución</span>
+          <h1>Progreso y Puntuaciones</h1>
+          <p class="muted">Mirá si vas mejorando en precisión y puntaje en cada partida.</p>
+        </div>
+        <button class="btn-ghost danger small" id="btn-reset-progress">Reiniciar historial</button>
+      </div>
+
+      <div class="progress-grid">
+        <section class="panel">
+          <h3>Dominio por tema</h3>
+          <div class="mastery-bars" id="mastery-bars"></div>
+        </section>
+
+        <section class="panel">
+          <h3>Evolución de tus últimas partidas (% de aciertos)</h3>
+          <div class="chart-box" id="history-chart"></div>
+        </section>
+      </div>
+
+      <section class="panel">
+        <h3>Historial reciente</h3>
+        <div class="history-table-wrap" id="history-table-wrap"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Navigation Bar (visible on phones outside active game) -->
+  <nav class="mobile-bottom-nav" id="mobile-bottom-nav" aria-label="Navegación principal">
+    <button class="mb-tab active" data-nav="home">
+      <span class="mb-ico" aria-hidden="true">🎮</span>
+      <span>Jugar</span>
+    </button>
+    <button class="mb-tab" data-nav="atlas">
+      <span class="mb-ico" aria-hidden="true">📖</span>
+      <span>Atlas</span>
+    </button>
+    <button class="mb-tab" data-nav="progress">
+      <span class="mb-ico" aria-hidden="true">📊</span>
+      <span>Progreso</span>
+    </button>
+  </nav>
+
+  <script src="js/maps-data.js"></script>
+  <script src="js/geo-data.js"></script>
+  <script src="js/maps-ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
